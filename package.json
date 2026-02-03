@@ -1,0 +1,13 @@
+{
+  "name": "opencode-llm-logger",
+  "version": "1.0.0",
+  "description": "OpenCode plugin to log all LLM calls",
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@opencode-ai/plugin": "latest"
+  }
+}
