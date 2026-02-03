@@ -30,7 +30,7 @@ Or install from local file:
 **Or let your agent do it** - paste this into OpenCode:
 
 ```
-Install opencode-llm-logger by following https://code.byted.org/chenjunwen/aiagent_demo/blob/master/opencode_plugin/README.md
+Install opencode-llm-logger by following https://github.com/chenjw/opencode_plugin_llm_logger/blob/main/README.md
 ```
 
 ### For LLM Agents
@@ -109,6 +109,27 @@ Each log entry is a JSON object on its own line (JSONL format):
 bun install
 bun run build
 ```
+
+## Testing
+
+To test the plugin functionality:
+
+```bash
+bun run test-plugin.js
+```
+
+This will:
+1. Initialize the plugin
+2. Simulate LLM and llm.chat tool calls
+3. Verify sensitive information is redacted
+4. Check that logs are written to `~/.opencode/logs/llm_calls.jsonl`
+
+Example test output shows:
+- ✅ Plugin initialization successful
+- ✅ LLM calls logged correctly
+- ✅ Sensitive information redacted (api_key, authorization, etc.)
+- ✅ Response content truncated to 1000 characters
+- ✅ Non-LLM tool calls correctly ignored
 
 ## Logs
 
